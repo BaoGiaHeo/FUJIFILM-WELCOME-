@@ -408,3 +408,25 @@ body.dark-theme{color-scheme:dark;--bg:#111315;--surface:#191d1e;--surface-2:#24
 .profile-description,.profile-note{color:var(--muted)}
 @media(max-width:760px){.site-header{padding-inline:18px}.hero{min-height:auto;padding-top:115px;padding-bottom:80px}.hero-art{height:360px}.hero-copy{padding-bottom:0}.hero-footnote{margin-top:35px}.section-shell{width:calc(100% - 36px)}.film-section{padding-block:85px}.film-list{grid-template-columns:1fr 1fr}.profile-section{padding:82px 0}}
 @media(max-width:390px){.brand-name{font-size:9px}.hero-art{height:300px}}
+
+/* Premium dark art direction */
+:root{color-scheme:dark;--bg:#08090a;--surface:#111315;--surface-2:#191c1e;--text:#f3f1eb;--muted:#a3a49f;--line:rgba(241,239,230,.16);--silver:#c9cbc6;--accent:#eeeae0;--green:#aab9a3;--sans:"Manrope",Arial,sans-serif;--serif:"Playfair Display",Georgia,serif}
+html,body{background:var(--bg);color:var(--text)}
+body.dark-theme{color-scheme:dark;--bg:#08090a;--surface:#111315;--surface-2:#191c1e;--text:#f3f1eb;--muted:#a3a49f;--line:rgba(241,239,230,.16);--silver:#c9cbc6;--accent:#eeeae0;--green:#aab9a3}
+body.light-theme{color-scheme:light;--bg:#f4f2ec;--surface:#fffefa;--surface-2:#ebe8df;--text:#202321;--muted:#68706b;--line:rgba(32,38,34,.14);--silver:#69716c;--accent:#303632;--green:#5d7965}
+body{background:var(--bg)!important;color:var(--text);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+.site-header{background:rgba(8,9,10,.82);border-bottom:1px solid var(--line);backdrop-filter:blur(20px)}
+.site-header.scrolled{background:color-mix(in srgb,var(--bg) 92%,transparent)}
+.hero,.intro-section,.film-section,.profile-section,.site-footer,.mobile-menu{background:var(--bg);color:var(--text)}
+.feature-visual,.product-plinth,.profile-portrait,.contact-link{background:var(--surface);border-color:var(--line)}
+.section-index,.hero-description,.section-lead,.feature-card p,.profile-description,.profile-note,.footer-bottom{color:var(--muted)}
+.button-primary{background:var(--text);color:var(--bg);border-color:var(--text)}
+.button-quiet,.text-link{color:var(--text)}
+.contact-link strong{color:var(--text)}
+.mobile-menu{background:var(--bg);color:var(--text)}
+.toast{background:var(--text);color:var(--bg)}
+.brand-mark{background:#ed1c2e;color:#fff}
+.brand-name{color:var(--text)}
+.profile-backdrop{background:radial-gradient(ellipse at 20% 45%,rgba(158,168,151,.12),transparent 62%)}
+.theme-glyph{font-size:17px}
+@media(max-width:760px){.site-header{background:rgba(8,9,10,.88)}}

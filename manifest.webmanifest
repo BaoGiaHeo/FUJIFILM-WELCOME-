@@ -1,0 +1,15 @@
+{
+  "name": "FUJIFILM X100VI — The Art of Seeing",
+  "short_name": "X100VI Studio",
+  "description": "A cinematic photography experience by Baoaka06.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#090a0b",
+  "theme_color": "#090a0b",
+  "lang": "vi",
+  "icons": [
+    { "src": "assets/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f4f2ec">
+  <meta name="theme-color" content="#090a0b">
   <meta name="description" content="A cinematic Fujifilm X100VI inspired photography experience by Baoaka06.">
   <meta name="author" content="Baoaka06">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="dark">
   <title>FUJIFILM X100VI — The Art of Seeing</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,7 +17,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 </head>
-<body class="light-theme">
+<body class="dark-theme">
   <div class="noise-layer" aria-hidden="true"></div>
   <div class="intro" id="intro" aria-label="Camera aperture opening intro">
     <div class="intro-grain"></div>
@@ -43,7 +43,7 @@
     </nav>
     <div class="header-tools">
       <button class="icon-button sound-button" id="soundToggle" aria-label="Toggle sound" title="Sound"><span class="sound-bars"><i></i><i></i><i></i><i></i></span></button>
-      <button class="icon-button" id="themeToggle" aria-label="Toggle light and dark theme" title="Theme"><span class="theme-glyph">◐</span></button>
+      <button class="icon-button" id="themeToggle" aria-label="Switch to light theme" title="Theme"><span class="theme-glyph">☼</span></button>
       <button class="language-button" id="languageToggle" aria-label="Switch language">EN</button>
       <button class="menu-toggle" id="menuToggle" aria-label="Open navigation"><span></span><span></span></button>
     </div>
@@ -142,33 +142,7 @@
             <a href="https://www.tiktok.com/@baoyeming1?_r=1&amp;_t=ZS-9C4M9J836mI" id="tiktokLink" class="contact-link" target="_blank" rel="noopener noreferrer"><span>04</span><b>TIKTOK</b><strong>@baoyeming1</strong><i>↗</i></a>
           </div>
           <p class="profile-note" data-i18n="profileNote">Các liên kết mạng xã hội khác sẽ được bổ sung khi có URL chính thức.</p>
-          <button class="profile-edit-button" id="profileEditButton" type="button"><span data-i18n="manageProfile">Quản lý Profile</span><b>↗</b></button>
-        </div>
-      </div>
-    </section>
-  </main>
 
-  <div class="profile-editor-backdrop" id="profileEditor" hidden>
-    <section class="profile-editor-panel" role="dialog" aria-modal="true" aria-labelledby="profileEditorTitle">
-      <div class="profile-editor-header"><div><p class="section-index">BAOAKA06 / SETTINGS</p><h2 id="profileEditorTitle" data-i18n="managerTitle">Profile Manager</h2></div><button type="button" class="profile-editor-close" id="profileEditorClose" aria-label="Close">×</button></div>
-      <p class="profile-editor-intro" data-i18n="managerDescription">Cập nhật thông tin cá nhân và liên kết của bạn.</p>
-      <form id="profileEditorForm">
-        <label><span data-i18n="managerPhone">Số điện thoại</span><input id="editPhone" type="tel" autocomplete="tel" value="+84 763 173 978"></label>
-        <label><span>Zalo URL</span><input id="editZalo" type="url" inputmode="url" value="https://zalo.me/g/tt9c4s4k7ayjmvl3pp7o"></label>
-        <label><span>LEICA URL</span><input id="editLeica" type="url" inputmode="url" value="https://beacons.ai/baoaka09"></label>
-        <div class="editor-divider"><span data-i18n="managerSocials">MẠNG XÃ HỘI</span></div>
-        <label><span>TikTok URL</span><input id="editTiktok" type="url" inputmode="url" placeholder="https://tiktok.com/@..."></label>
-        <div class="profile-editor-actions"><button type="submit" class="button button-primary"><span data-i18n="saveProfile">Lưu trên thiết bị này</span><b>✓</b></button><button type="button" class="button button-quiet" id="exportProfile"><span data-i18n="exportProfile">Xuất JSON</span><b>↓</b></button></div>
-      </form>
-      <p class="profile-editor-note" data-i18n="managerLocal">Lưu trong trình duyệt hiện tại. Để cập nhật cho mọi khách truy cập, chỉnh sửa source trong GitHub và commit thay đổi.</p>
-    </section>
-  </div>
-  <footer class="site-footer">
-    <div class="footer-main"><a class="brand-lockup" href="#home"><span class="brand-mark">F</span><span class="brand-name">FUJIFILM <i>MODE</i></span></a><p data-i18n="footerLine">Một trải nghiệm nhiếp ảnh lấy cảm hứng từ tinh thần Fujifilm.</p><a class="back-top" href="#home" data-i18n="backTop">LÊN ĐẦU TRANG ↑</a></div>
-    <div class="footer-bottom"><span>© 2026 BAOAKA06 — PERSONAL PROJECT</span><span>NOT AN OFFICIAL FUJIFILM PRODUCT OR SERVICE</span><span>MADE WITH <i>♥</i> & CURIOSITY</span></div>
-  </footer>
-
-  <div class="mobile-menu" id="mobileMenu" aria-hidden="true"><button class="mobile-menu-close" id="mobileMenuClose" aria-label="Close menu">×</button><a href="#home" data-i18n="navHome">Trang chủ</a><a href="#explore" data-i18n="navExplore">Khám phá</a><a href="#profile" data-i18n="navProfile">Hồ sơ</a><span>FUJIFILM X100VI — BAOAKA06</span></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="app.js" defer></script>
 </body>

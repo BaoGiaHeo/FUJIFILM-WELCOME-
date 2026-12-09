@@ -59,3 +59,8 @@ The **Manage Profile** control edits phone, Zalo, LEICA and optional social URLs
 ## Profile links and avatar
 
 The public profile links are Phone, Zalo, LEICA and TikTok. Facebook and Instagram fields have been removed from the Profile Manager. The supplied profile avatar is stored at `assets/profile-avatar.jpg`.
+
+
+## Visual refresh
+
+The latest interface pass uses a restrained editorial layout, improved mobile spacing, an image-led X100VI hero, calmer section styling, more legible Camera Studio controls and reduced decorative noise. The original feature set and contact links remain in place.

@@ -138,6 +138,14 @@
     $(".slogan-index").textContent = String(sloganIndex + 1).padStart(2,"0") + " / 04";
   }, 4300);
 
+  const heroCameraImage = $("#heroCameraImage");
+  if (heroCameraImage) {
+    heroCameraImage.addEventListener("error", () => {
+      const frame = heroCameraImage.closest(".product-image-frame");
+      if (frame) frame.classList.add("is-fallback");
+    }, { once:true });
+  }
+
   const heroArt = $("#heroArt");
   if (heroArt && matchMedia("(pointer:fine)").matches) {
     heroArt.addEventListener("pointermove", event => {

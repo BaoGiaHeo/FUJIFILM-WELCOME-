@@ -248,8 +248,25 @@
     $("#screenShutter").textContent = $("#shutterDial").value;
     $("#screenAperture").textContent = $("#apertureDial").value;
     $("#screenEv").textContent = $("#evDial").value;
+    $(".rotary-control").forEach(control => {
+      const select = $("#" + control.dataset.select);
+      const knob = $("[data-rotate]",control);
+      const output = $("output",knob);
+      const maxIndex = Math.max(1,select.options.length - 1);
+      knob.style.setProperty("--dial-angle",(-135 + (select.selectedIndex / maxIndex) * 270) + "deg");
+      output.textContent = select.value;
+    });
   };
   ["isoDial","shutterDial","apertureDial","evDial"].forEach(id => $("#" + id).addEventListener("change", updateSettings));
+  $(".rotary-control").forEach(control => {
+    const select = $("#" + control.dataset.select);
+    const step = direction => {
+      select.selectedIndex = (select.selectedIndex + direction + select.options.length) % select.options.length;
+      select.dispatchEvent(new Event("change",{bubbles:true}));
+    };
+    $("[data-step]",control).forEach(button => button.addEventListener("click",() => step(Number(button.dataset.step))));
+    $("[data-rotate]",control).addEventListener("click",() => step(1));
+  });
   updateSettings();
 
   const setCameraStatus = (live) => {

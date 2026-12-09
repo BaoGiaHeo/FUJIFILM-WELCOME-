@@ -88,6 +88,16 @@
   const introSeen = sessionStorage.getItem("x100vi-intro-seen");
   if (introSeen) intro.classList.add("is-done");
   else {
+    const progressText = $("#introProgressText");
+    const progressBar = $("#introProgressBar");
+    const startedAt = performance.now();
+    const animateProgress = now => {
+      const progress = Math.min(1, (now - startedAt) / 3450);
+      if (progressText) progressText.value = String(Math.round(progress * 100)).padStart(2,"0") + "%";
+      if (progressBar) progressBar.style.width = (progress * 100) + "%";
+      if (progress < 1) requestAnimationFrame(animateProgress);
+    };
+    requestAnimationFrame(animateProgress);
     setTimeout(() => {
       intro.classList.add("is-done");
       sessionStorage.setItem("x100vi-intro-seen", "1");
@@ -366,17 +376,21 @@
   };
   const drawSource = (source, width, height) => {
     const context = canvas.getContext("2d", { willReadFrequently:true });
-    canvas.width = width;
-    canvas.height = height;
+    // Cap output size for fast processing and reasonable memory use on mobile devices.
+    const scale = Math.min(1, 2400 / Math.max(width,height));
+    const outputWidth = Math.max(1, Math.round(width * scale));
+    const outputHeight = Math.max(1, Math.round(height * scale));
+    canvas.width = outputWidth;
+    canvas.height = outputHeight;
     context.filter = getFilmFilter();
     const sourceRatio = source.videoWidth ? source.videoWidth / source.videoHeight : source.naturalWidth / source.naturalHeight;
-    const targetRatio = width / height;
+    const targetRatio = outputWidth / outputHeight;
     let sx = 0, sy = 0, sw = source.videoWidth || source.naturalWidth, sh = source.videoHeight || source.naturalHeight;
     if (sourceRatio > targetRatio) { sw = sh * targetRatio; sx = ((source.videoWidth || source.naturalWidth) - sw) / 2; }
     else { sh = sw / targetRatio; sy = ((source.videoHeight || source.naturalHeight) - sh) / 2; }
-    context.drawImage(source,sx,sy,sw,sh,0,0,width,height);
+    context.drawImage(source,sx,sy,sw,sh,0,0,outputWidth,outputHeight);
     context.filter = "none";
-    try { drawGrain(context,width,height,grainEnabled ? 22 : 0); } catch (error) { console.warn("Grain layer skipped:",error); }
+    try { drawGrain(context,outputWidth,outputHeight,grainEnabled ? 22 : 0); } catch (error) { console.warn("Grain layer skipped:",error); }
     return canvas;
   };
   const drawUploadedPreview = () => {
@@ -419,6 +433,8 @@
       if (flashEnabled) {
         flash.classList.remove("fire"); void flash.offsetWidth; flash.classList.add("fire");
       }
+      const burn = $("#filmBurn");
+      if (burn) { burn.classList.remove("fire"); void burn.offsetWidth; burn.classList.add("fire"); }
       result.toBlob(blob => {
         if (!blob) { showToast(translations[language].photoError); return; }
         const url = URL.createObjectURL(blob);

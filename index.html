@@ -43,7 +43,7 @@
     </nav>
     <div class="header-tools">
       <button class="icon-button sound-button" id="soundToggle" aria-label="Toggle sound" title="Sound"><span class="sound-bars"><i></i><i></i><i></i><i></i></span></button>
-      <button class="language-button" id="languageToggle" aria-label="Switch language">EN</button>
+      <button class="language-button" id="languageToggle" type="button" aria-label="Chuyển sang English" title="Chuyển ngôn ngữ"><span id="languageCurrent">EN</span><span class="language-divider"></span><span class="language-next">LANG</span></button>
       <button class="menu-toggle" id="menuToggle" type="button" aria-label="Mở menu" aria-controls="mobileMenu" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </header>
@@ -133,6 +133,11 @@
     <section class="film-section section-shell" id="film">
       <div class="film-copy"><p class="section-index">03 / FILM DNA</p><h2 data-i18n="filmTitle">17 ways to<br><em>feel color.</em></h2><p data-i18n="filmDesc">Từ màu sắc trung thực đến những tông màu hoài niệm. Chọn một mô phỏng và để cảm xúc dẫn đường.</p><a href="#profile" class="text-link"><span data-i18n="chooseFilm">Chọn film simulation</span> <b>↗</b></a></div>
       <div class="film-list" id="filmList"><span>01 <b>PROVIA / STANDARD</b></span><span>02 <b>VELVIA / VIVID</b></span><span>03 <b>ASTIA / SOFT</b></span><span>04 <b>CLASSIC CHROME</b></span><span>05 <b>REALA ACE</b></span><span>06 <b>PRO NEG. HI</b></span><span>07 <b>PRO NEG. STD</b></span><span>08 <b>CLASSIC NEGATIVE</b></span><span>09 <b>NOSTALGIC NEGATIVE</b></span><span>10 <b>ETERNA / CINEMA</b></span><span>11 <b>ETERNA BLEACH BYPASS</b></span><span>12 <b>ACROS</b></span><span>13 <b>ACROS + YE FILTER</b></span><span>14 <b>ACROS + R FILTER</b></span><span>15 <b>ACROS + G FILTER</b></span><span>16 <b>MONOCHROME</b></span><span>17 <b>SEPIA</b></span></div>
+      <article class="film-detail" id="filmDetail" aria-live="polite" aria-atomic="true">
+        <div class="film-detail-top"><span id="filmDetailEyebrow">FILM CHARACTER / 01</span><span id="filmDetailTone">NATURAL COLOR</span></div>
+        <div class="film-detail-main"><div class="film-detail-swatches" id="filmDetailSwatches"><i></i><i></i><i></i><i></i></div><div class="film-detail-copy"><h3 id="filmDetailName">PROVIA / STANDARD</h3><p id="filmDetailDesc">Màu sắc tự nhiên, cân bằng và trung thực.</p></div></div>
+        <div class="film-detail-foot"><span id="filmDetailUse">PHÙ HỢP: ẢNH HẰNG NGÀY</span><span>FUJIFILM / FILM DNA</span></div>
+      </article>
     </section>
 
     <section class="profile-section" id="profile">

@@ -27,6 +27,7 @@
       <strong>FUJIFILM</strong>
       <span class="intro-model">X100VI <i>—</i> EXPERIENCE</span>
     </div>
+    <div class="intro-progress" aria-label="Loading progress"><div class="intro-progress-track"><span id="introProgressBar"></span></div><output id="introProgressText">00%</output></div>
     <div class="intro-bottom"><span>OPTICAL SOUL. DIGITAL FREEDOM.</span><span>EST. 2026</span></div>
   </div>
 
@@ -131,6 +132,7 @@
               <canvas id="previewCanvas"></canvas>
               <div class="screen-placeholder" id="screenPlaceholder"><div class="placeholder-aperture"></div><span data-i18n="cameraReady">SẴN SÀNG CHO KHUNG HÌNH CỦA BẠN</span><small data-i18n="cameraPermission">Bật camera để xem hình ảnh trực tiếp</small></div>
               <div class="screen-film-overlay" id="screenFilmOverlay"></div>
+              <div class="film-light-leak" aria-hidden="true"></div><div class="film-dust" aria-hidden="true"></div><div class="film-burn" id="filmBurn" aria-hidden="true"></div>
               <div class="screen-grid" id="screenGrid"></div>
               <div class="screen-vignette"></div>
               <div class="screen-top-data"><span id="screenMode">P</span><span id="screenShutter">1/125</span><span id="screenAperture">F 2.0</span><span id="screenIso">ISO 400</span></div>

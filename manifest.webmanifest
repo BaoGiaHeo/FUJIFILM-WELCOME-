@@ -6,8 +6,8 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#090a0b",
-  "theme_color": "#090a0b",
+  "background_color": "#f4f2ec",
+  "theme_color": "#f4f2ec",
   "lang": "vi",
   "icons": [
     { "src": "assets/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }

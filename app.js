@@ -32,5 +32,6 @@ if(!reduceMotion&&window.matchMedia("(pointer:fine)").matches){
  const hero=$("#heroArt");
  if(hero){let frame=0;hero.addEventListener("pointermove",e=>{const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>hero.style.setProperty("--pointer-x",(x*10).toFixed(2)+"px"));hero.style.setProperty("--pointer-y",(y*-8).toFixed(2)+"px")});hero.addEventListener("pointerleave",()=>{hero.style.setProperty("--pointer-x","0px");hero.style.setProperty("--pointer-y","0px")})}
 }
-\nif("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(e=>console.warn("Service worker:",e)));
+
+if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(e=>console.warn("Service worker:",e)));
 })();

@@ -53,6 +53,7 @@ function renderFilmDetail(index){selectedFilm=index;const item=filmProfiles[inde
 $(".film-list span").forEach((el,index)=>{el.setAttribute("role","button");el.setAttribute("tabindex","0");el.setAttribute("aria-pressed","false");el.addEventListener("click",()=>renderFilmDetail(index));el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();renderFilmDetail(index)}})});
 
 renderFilmDetail(0);
+applyLanguage();
 
 /* Scroll choreography: subtle, cinematic, and mobile-friendly */
 const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;

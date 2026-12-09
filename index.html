@@ -44,9 +44,19 @@
     <div class="header-tools">
       <button class="icon-button sound-button" id="soundToggle" aria-label="Toggle sound" title="Sound"><span class="sound-bars"><i></i><i></i><i></i><i></i></span></button>
       <button class="language-button" id="languageToggle" aria-label="Switch language">EN</button>
-      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation"><span></span><span></span></button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Mở menu" aria-controls="mobileMenu" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </header>
+
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Điều hướng di động" aria-hidden="true" inert>
+    <button class="mobile-menu-close" id="mobileMenuClose" type="button" aria-label="Đóng menu">×</button>
+    <span class="mobile-menu-eyebrow">FUJIFILM MODE / NAVIGATION</span>
+    <a href="#home"><small>01</small><span data-i18n="navHome">Trang chủ</span><i>↗</i></a>
+    <a href="#explore"><small>02</small><span data-i18n="navExplore">Khám phá</span><i>↗</i></a>
+    <a href="#film"><small>03</small><span data-i18n="navFilm">Màu phim</span><i>↗</i></a>
+    <a href="#profile"><small>04</small><span data-i18n="navProfile">Hồ sơ</span><i>↗</i></a>
+    <div class="mobile-menu-bottom"><span>BAOAKA06</span><span>DESIGNED FOR THE LOVE OF IMAGE</span></div>
+  </nav>
 
   <main>
     <section class="hero section-shell" id="home">

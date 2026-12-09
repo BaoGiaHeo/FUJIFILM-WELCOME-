@@ -9,9 +9,7 @@ en:{navHome:"Home",navExplore:"Explore",navProfile:"Profile",discover:"Explore t
 let language=localStorage.getItem("x100vi-language")||"vi";
 const applyLanguage=()=>{document.documentElement.lang=language;$$("[data-i18n]").forEach(n=>{const v=translations[language][n.dataset.i18n];if(v)n.innerHTML=v});$("#languageToggle").textContent=language==="vi"?"EN":"VI"};
 $("#languageToggle").addEventListener("click",()=>{language=language==="vi"?"en":"vi";localStorage.setItem("x100vi-language",language);applyLanguage()});applyLanguage();
-const applyTheme=theme=>{document.body.classList.toggle("light-theme",theme==="light");document.body.classList.toggle("dark-theme",theme==="dark");$("#themeToggle").setAttribute("aria-label",theme==="light"?"Switch to dark theme":"Switch to light theme");$(".theme-glyph").textContent=theme==="light"?"◐":"☼";document.querySelector('meta[name="theme-color"]').content=theme==="light"?"#f4f2ec":"#090a0b"};
-const savedTheme=localStorage.getItem("x100vi-theme");applyTheme(savedTheme==="light"?"light":"dark");
-$("#themeToggle").addEventListener("click",()=>{const next=document.body.classList.contains("dark-theme")?"light":"dark";localStorage.setItem("x100vi-theme",next);applyTheme(next)});
+document.body.classList.remove("light-theme");document.body.classList.add("dark-theme");localStorage.removeItem("x100vi-theme");
 const intro=$("#intro");if(sessionStorage.getItem("x100vi-intro-seen"))intro.classList.add("is-done");else{const bar=$("#introProgressBar"),out=$("#introProgressText"),start=performance.now();const tick=now=>{const p=Math.min(1,(now-start)/3000);bar.style.width=(p*100)+"%";out.value=String(Math.round(p*100)).padStart(2,"0")+"%";if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick);setTimeout(()=>{intro.classList.add("is-done");sessionStorage.setItem("x100vi-intro-seen","1")},3000)}
 const header=$("#siteHeader"),updateHeader=()=>header.classList.toggle("scrolled",scrollY>24);addEventListener("scroll",updateHeader,{passive:true});updateHeader();
 const links=$$(".desktop-nav a"),sections=["home","explore","film","profile"].map(id=>document.getElementById(id)).filter(Boolean);if("IntersectionObserver"in window){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("active",a.hash==="#"+e.target.id))}),{rootMargin:"-35% 0px -55% 0px"});sections.forEach(s=>observer.observe(s))}
@@ -20,5 +18,19 @@ const slogans=["THE ART OF SEEING","EVERY FRAME, A STORY","BEYOND THE LENS","YOU
 const profileData={phone:"+84 763 173 978",zalo:"https://zalo.me/g/tt9c4s4k7ayjmvl3pp7o",leica:"https://beacons.ai/baoaka09",tiktok:"https://www.tiktok.com/@baoyeming1?_r=1&_t=ZS-9C4M9J836mI"};
 const applyProfile=()=>{const p=profileData.phone,z=profileData.zalo,l=profileData.leica,t=profileData.tiktok;$("#phoneLink").href="tel:"+p.replace(/[^+\\d]/g,"");$("#phoneText").textContent=p;$("#zaloLink").href=z;$("#leicaLink").href=l;$("#tiktokLink").href=t};
 applyProfile();
-if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(e=>console.warn("Service worker:",e)));
+
+/* Scroll choreography: subtle, cinematic, and mobile-friendly */
+const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(!reduceMotion&&"IntersectionObserver"in window){
+ const revealNodes=$(".section-heading,.feature-card,.film-copy,.film-list span,.profile-portrait,.profile-copy,.explore-bottom,.hero-footnote,.hero-slogan");
+ revealNodes.forEach((node,i)=>{node.classList.add("reveal-ready");node.style.setProperty("--reveal-delay",Math.min(i%5,4)*85+"ms")});
+ const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-revealed");revealObserver.unobserve(entry.target)}}),{threshold:.12,rootMargin:"0px 0px -45px 0px"});
+ revealNodes.forEach(node=>revealObserver.observe(node));
+ const filmRows=$("#filmList span");filmRows.forEach((node,i)=>node.style.setProperty("--film-index",i));
+}
+if(!reduceMotion&&window.matchMedia("(pointer:fine)").matches){
+ const hero=$("#heroArt");
+ if(hero){let frame=0;hero.addEventListener("pointermove",e=>{const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>hero.style.setProperty("--pointer-x",(x*10).toFixed(2)+"px"));hero.style.setProperty("--pointer-y",(y*-8).toFixed(2)+"px")});hero.addEventListener("pointerleave",()=>{hero.style.setProperty("--pointer-x","0px");hero.style.setProperty("--pointer-y","0px")})}
+}
+\nif("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(e=>console.warn("Service worker:",e)));
 })();

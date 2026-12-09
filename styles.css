@@ -52,3 +52,15 @@ body.editor-open{overflow:hidden}
 .profile-editor-actions .button{min-height:42px}
 .profile-editor-note{font-size:9px;line-height:1.7;color:#829084;margin:17px 0 0}
 @media(max-width:520px){.profile-editor-backdrop{padding:9px}.profile-editor-panel{max-height:94svh;padding:20px 16px}.profile-editor-header h2{font-size:26px}#profileEditorForm{grid-template-columns:1fr}#profileEditorForm label{grid-column:1/-1}.profile-editor-actions{flex-direction:column}.profile-editor-actions .button{width:100%}}
+
+/* Tactile rotary exposure controls */
+.dial-control{display:grid;gap:7px;color:#89938b;font:8px var(--mono);letter-spacing:.12em;position:relative}
+.dial-control>select{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.rotary-control{display:flex;align-items:center;justify-content:space-between;gap:3px}
+.rotary-control>button:not(.rotary-knob){width:20px;height:24px;border:1px solid #3c4640;background:#171d1a;color:#aab5a9;font:12px var(--mono);cursor:pointer;padding:0}
+.rotary-control>button:not(.rotary-knob):active{background:#cfd7cb;color:#111}
+.rotary-knob{position:relative;width:45px;height:45px;flex:none;border-radius:50%;border:1px solid #717a70;background:repeating-conic-gradient(from -135deg,#7a8379 0 2deg,#2a322d 2deg 7deg,#111715 7deg 9deg);box-shadow:0 2px 5px #000,inset 0 0 0 4px #171d1a,inset 0 0 0 5px #758072;display:grid;place-items:center;cursor:pointer;padding:0}
+.rotary-knob:before{content:"";position:absolute;top:4px;left:calc(50% - 1px);height:8px;width:2px;background:#e1e8da;box-shadow:0 0 5px #e1e8da;transform-origin:1px 18px;transform:rotate(var(--dial-angle,0deg))}
+.rotary-knob i{position:absolute;inset:12px;border-radius:50%;border:1px solid #4b554c;background:radial-gradient(circle at 35% 30%,#646d62,#161c18 75%);pointer-events:none}
+.rotary-knob output{position:relative;z-index:1;color:#e5ebe2;font:7px var(--mono);letter-spacing:-.04em;text-shadow:0 1px 3px #000;pointer-events:none}
+@media(max-width:420px){.rotary-knob{width:40px;height:40px}.rotary-knob i{inset:10px}.rotary-knob:before{transform-origin:1px 16px}.rotary-control>button:not(.rotary-knob){width:17px}}

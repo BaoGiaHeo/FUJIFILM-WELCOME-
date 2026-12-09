@@ -9,7 +9,7 @@ en:{navHome:"Home",navExplore:"Explore",navProfile:"Profile",discover:"Explore t
 let language=localStorage.getItem("x100vi-language")||"vi";
 const applyLanguage=()=>{document.documentElement.lang=language;$$("[data-i18n]").forEach(n=>{const v=translations[language][n.dataset.i18n];if(v)n.innerHTML=v});$("#languageToggle").textContent=language==="vi"?"EN":"VI"};
 $("#languageToggle").addEventListener("click",()=>{language=language==="vi"?"en":"vi";localStorage.setItem("x100vi-language",language);applyLanguage()});applyLanguage();
-document.body.classList.remove("light-theme");document.body.classList.add("dark-theme");localStorage.removeItem("x100vi-theme");
+document.body.classList.add("dark-theme");
 const intro=$("#intro");if(sessionStorage.getItem("x100vi-intro-seen"))intro.classList.add("is-done");else{const bar=$("#introProgressBar"),out=$("#introProgressText"),start=performance.now();const tick=now=>{const p=Math.min(1,(now-start)/3000);bar.style.width=(p*100)+"%";out.value=String(Math.round(p*100)).padStart(2,"0")+"%";if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick);setTimeout(()=>{intro.classList.add("is-done");sessionStorage.setItem("x100vi-intro-seen","1")},3000)}
 const header=$("#siteHeader"),updateHeader=()=>header.classList.toggle("scrolled",scrollY>24);addEventListener("scroll",updateHeader,{passive:true});updateHeader();
 const links=$$(".desktop-nav a"),sections=["home","explore","film","profile"].map(id=>document.getElementById(id)).filter(Boolean);if("IntersectionObserver"in window){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("active",a.hash==="#"+e.target.id))}),{rootMargin:"-35% 0px -55% 0px"});sections.forEach(s=>observer.observe(s))}

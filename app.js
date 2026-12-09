@@ -31,7 +31,7 @@
       yourFrames:"Những khung hình của bạn",galleryHint:"Ảnh chụp sẽ xuất hiện ở đây. Chúng được giữ trong phiên làm việc hiện tại.",galleryEmpty:"Chưa có khung hình nào.",
       filmTitle:"17 ways to<br><em>feel color.</em>",filmDesc:"Từ màu sắc trung thực đến những tông màu hoài niệm. Chọn một mô phỏng và để cảm xúc dẫn đường.",chooseFilm:"Chọn film simulation",
       profileOverline:"THE PERSON BEHIND THE LENS",profileDesc:"Một không gian cá nhân dành cho những kết nối, sáng tạo và hành trình khám phá hình ảnh.",
-      profileNote:"Các liên kết mạng xã hội khác sẽ được bổ sung khi có URL chính thức.",manageProfile:"Quản lý Profile",managerTitle:"Profile Manager",managerDescription:"Cập nhật thông tin cá nhân và liên kết của bạn.",managerPhone:"Số điện thoại",managerSocials:"MẠNG XÃ HỘI",saveProfile:"Lưu trên thiết bị này",exportProfile:"Xuất JSON",managerLocal:"Lưu trong trình duyệt hiện tại. Để cập nhật cho mọi khách truy cập, chỉnh sửa source trong GitHub và commit thay đổi.",profileSaved:"Đã lưu Profile trên thiết bị này.",configExported:"Đã xuất file cấu hình Profile.",footerLine:"Một trải nghiệm nhiếp ảnh lấy cảm hứng từ tinh thần Fujifilm.",backTop:"LÊN ĐẦU TRANG ↑",
+      profileNote:"Theo dõi TikTok để xem thêm nội dung và cập nhật mới.",manageProfile:"Quản lý Profile",managerTitle:"Profile Manager",managerDescription:"Cập nhật thông tin cá nhân và liên kết của bạn.",managerPhone:"Số điện thoại",managerSocials:"MẠNG XÃ HỘI",saveProfile:"Lưu trên thiết bị này",exportProfile:"Xuất JSON",managerLocal:"Lưu trong trình duyệt hiện tại. Để cập nhật cho mọi khách truy cập, chỉnh sửa source trong GitHub và commit thay đổi.",profileSaved:"Đã lưu Profile trên thiết bị này.",configExported:"Đã xuất file cấu hình Profile.",footerLine:"Một trải nghiệm nhiếp ảnh lấy cảm hứng từ tinh thần Fujifilm.",backTop:"LÊN ĐẦU TRANG ↑",
       permissionDenied:"Chưa thể mở camera. Hãy kiểm tra quyền camera của trình duyệt.",cameraUnsupported:"Trình duyệt không hỗ trợ camera trực tiếp. Bạn có thể tải ảnh lên để thử film.",
       cameraOn:"CAMERA LIVE",cameraOff:"CAMERA ĐÃ TẮT",captureDone:"Đã lưu khung hình vào bộ sưu tập.",uploadImage:"Đã tải ảnh vào viewfinder.",flashOn:"Đã bật flash mô phỏng.",flashOff:"Đã tắt flash.",soundOn:"Đã bật âm thanh ambient.",soundOff:"Đã tắt âm thanh.",
       photoError:"Không thể xử lý ảnh này. Hãy thử một ảnh khác.",focusLocked:"Đã khóa nét.",torchUnavailable:"Thiết bị không hỗ trợ đèn flash phần cứng; đã dùng flash mô phỏng."
@@ -54,7 +54,7 @@
       yourFrames:"Your frames",galleryHint:"Captured photos appear here and stay in this session.",galleryEmpty:"No frames yet.",
       filmTitle:"17 ways to<br><em>feel color.</em>",filmDesc:"From faithful color to nostalgic tones. Choose a simulation and let the feeling lead.",chooseFilm:"Choose a film simulation",
       profileOverline:"THE PERSON BEHIND THE LENS",profileDesc:"A personal space for connection, creativity and the ongoing exploration of images.",
-      profileNote:"More social links will be added when their official URLs are available.",manageProfile:"Manage Profile",managerTitle:"Profile Manager",managerDescription:"Update your contact details and social links.",managerPhone:"Phone number",managerSocials:"SOCIAL LINKS",saveProfile:"Save on this device",exportProfile:"Export JSON",managerLocal:"Saved in this browser only. To publish changes for every visitor, edit the source in GitHub and commit the update.",profileSaved:"Profile saved on this device.",configExported:"Profile configuration exported.",footerLine:"A photography experience inspired by the spirit of Fujifilm.",backTop:"BACK TO TOP ↑",
+      profileNote:"Follow TikTok for more content and updates.",manageProfile:"Manage Profile",managerTitle:"Profile Manager",managerDescription:"Update your contact details and social links.",managerPhone:"Phone number",managerSocials:"SOCIAL LINKS",saveProfile:"Save on this device",exportProfile:"Export JSON",managerLocal:"Saved in this browser only. To publish changes for every visitor, edit the source in GitHub and commit the update.",profileSaved:"Profile saved on this device.",configExported:"Profile configuration exported.",footerLine:"A photography experience inspired by the spirit of Fujifilm.",backTop:"BACK TO TOP ↑",
       permissionDenied:"Camera access failed. Check your browser's camera permission.",cameraUnsupported:"Live camera is not supported here. Upload an image to explore the film looks.",
       cameraOn:"CAMERA LIVE",cameraOff:"CAMERA OFF",captureDone:"Frame saved to your gallery.",uploadImage:"Image loaded into the viewfinder.",flashOn:"Simulated flash enabled.",flashOff:"Flash disabled.",soundOn:"Ambient sound enabled.",soundOff:"Sound muted.",
       photoError:"Could not process this image. Please try another one.",focusLocked:"Focus locked.",torchUnavailable:"Hardware flash is unavailable; simulated flash is ready."
@@ -479,12 +479,18 @@
     phone:"+84 763 173 978",
     zalo:"https://zalo.me/g/tt9c4s4k7ayjmvl3pp7o",
     leica:"https://beacons.ai/baoaka09",
-    facebook:"",instagram:"",tiktok:""
+    tiktok:"https://www.tiktok.com/@baoyeming1?_r=1&_t=ZS-9C4M9J836mI"
   };
   let profileData = { ...defaultProfile };
   try {
     const storedProfile = JSON.parse(localStorage.getItem("x100vi-profile") || "{}");
-    profileData = { ...defaultProfile, ...storedProfile };
+    profileData = {
+      phone:storedProfile.phone ?? defaultProfile.phone,
+      zalo:storedProfile.zalo ?? defaultProfile.zalo,
+      leica:storedProfile.leica ?? defaultProfile.leica,
+      tiktok:storedProfile.tiktok || defaultProfile.tiktok
+    };
+    localStorage.setItem("x100vi-profile",JSON.stringify(profileData));
   } catch (error) { console.warn("Profile preferences could not be read:",error); }
   const safeExternalUrl = value => {
     try {
@@ -498,27 +504,15 @@
     $("#phoneText").textContent = profileData.phone || "Add phone number";
     $("#zaloLink").href = safeExternalUrl(profileData.zalo) || "#profile";
     $("#leicaLink").href = safeExternalUrl(profileData.leica) || "#profile";
-    const socialItems = [
-      ["facebookLink",profileData.facebook],
-      ["instagramLink",profileData.instagram],
-      ["tiktokLink",profileData.tiktok]
-    ];
-    let visibleSocials = 0;
-    socialItems.forEach(([id,url]) => {
-      const anchor = $("#" + id);
-      const validUrl = safeExternalUrl(url);
-      anchor.hidden = !validUrl;
-      if (validUrl) { anchor.href = validUrl; visibleSocials += 1; }
-    });
-    $("#socialEmpty").hidden = visibleSocials > 0;
+    const tiktokUrl = safeExternalUrl(profileData.tiktok);
+    $("#tiktokLink").hidden = !tiktokUrl;
+    $("#tiktokLink").href = tiktokUrl || "#profile";
   };
   const editor = $("#profileEditor");
   const fillProfileForm = () => {
     $("#editPhone").value = profileData.phone || "";
     $("#editZalo").value = profileData.zalo || "";
     $("#editLeica").value = profileData.leica || "";
-    $("#editFacebook").value = profileData.facebook || "";
-    $("#editInstagram").value = profileData.instagram || "";
     $("#editTiktok").value = profileData.tiktok || "";
   };
   const closeProfileEditor = () => { editor.hidden = true; document.body.classList.remove("editor-open"); };
@@ -536,8 +530,6 @@
       phone:$("#editPhone").value.trim(),
       zalo:$("#editZalo").value.trim(),
       leica:$("#editLeica").value.trim(),
-      facebook:$("#editFacebook").value.trim(),
-      instagram:$("#editInstagram").value.trim(),
       tiktok:$("#editTiktok").value.trim()
     };
     try { localStorage.setItem("x100vi-profile",JSON.stringify(profileData)); }
@@ -550,7 +542,7 @@
     fillProfileForm();
     const config = {
       phone:$("#editPhone").value.trim(),zalo:$("#editZalo").value.trim(),leica:$("#editLeica").value.trim(),
-      facebook:$("#editFacebook").value.trim(),instagram:$("#editInstagram").value.trim(),tiktok:$("#editTiktok").value.trim()
+      tiktok:$("#editTiktok").value.trim()
     };
     const blob = new Blob([JSON.stringify(config,null,2)],{type:"application/json"});
     const url = URL.createObjectURL(blob);

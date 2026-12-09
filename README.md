@@ -55,3 +55,7 @@ Then visit `http://localhost:8000`.
 
 The **Manage Profile** control edits phone, Zalo, LEICA and optional social URLs in the current browser using local storage. Use **Export JSON** to download a profile configuration snapshot. Browser-local edits do not change the public site for other visitors; edit the matching contact links in `index.html` and commit the changes to publish them. The initial public defaults are stored directly in the HTML source.
 
+
+## Profile links and avatar
+
+The public profile links are Phone, Zalo, LEICA and TikTok. Facebook and Instagram fields have been removed from the Profile Manager. The supplied profile avatar is stored at `assets/profile-avatar.jpg`.

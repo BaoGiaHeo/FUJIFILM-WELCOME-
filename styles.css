@@ -64,3 +64,7 @@ body.editor-open{overflow:hidden}
 .rotary-knob i{position:absolute;inset:12px;border-radius:50%;border:1px solid #4b554c;background:radial-gradient(circle at 35% 30%,#646d62,#161c18 75%);pointer-events:none}
 .rotary-knob output{position:relative;z-index:1;color:#e5ebe2;font:7px var(--mono);letter-spacing:-.04em;text-shadow:0 1px 3px #000;pointer-events:none}
 @media(max-width:420px){.rotary-knob{width:40px;height:40px}.rotary-knob i{inset:10px}.rotary-knob:before{transform-origin:1px 16px}.rotary-control>button:not(.rotary-knob){width:17px}}
+
+/* Use the supplied portrait artwork as the real Profile avatar. */
+.portrait-placeholder{overflow:hidden}
+.portrait-placeholder img{display:block;width:100%;height:100%;border-radius:inherit;object-fit:cover;object-position:center}

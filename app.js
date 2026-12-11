@@ -22,8 +22,8 @@ if(menu&&menuButton){
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&menu.classList.contains("open"))closeMenu()});
 }
 const slogans=["THE ART OF SEEING","EVERY FRAME, A STORY","BEYOND THE LENS","YOUR VISION. YOUR WORLD."];let si=0;setInterval(()=>{si=(si+1)%slogans.length;const el=$("#sloganText");if(el){el.textContent=slogans[si];$(".slogan-index").textContent=String(si+1).padStart(2,"0")+" / 04"}},4500);
-const profileData={phone:"+84 763 173 978",zalo:"https://zalo.me/g/tt9c4s4k7ayjmvl3pp7o",leica:"https://beacons.ai/baoaka09",tiktok:"https://www.tiktok.com/@baoyeming1?_r=1&_t=ZS-9C4M9J836mI"};
-const applyProfile=()=>{const p=profileData.phone,z=profileData.zalo,l=profileData.leica,t=profileData.tiktok;$("#phoneLink").href="tel:"+p.replace(/[^+\\d]/g,"");$("#phoneText").textContent=p;$("#zaloLink").href=z;$("#leicaLink").href=l;$("#tiktokLink").href=t};
+const profileData={phone:"+84 763 173 978",zalo:"https://zalo.me/g/tt9c4s4k7ayjmvl3pp7o",leica:"https://beacons.ai/baoaka09",tiktok:"https://www.tiktok.com/@baoyeming1?_r=1&_t=ZS-9C4M9J836mI",telegram:"https://t.me/+hOyXXBhVgAMxOTQ1"};
+const applyProfile=()=>{const p=profileData.phone,z=profileData.zalo,l=profileData.leica,t=profileData.tiktok;$("#phoneLink").href="tel:"+p.replace(/[^+\\d]/g,"");$("#phoneText").textContent=p;$("#zaloLink").href=z;$("#leicaLink").href=l;$("#tiktokLink").href=t;let tg=$("#telegramLink");if(!tg){const list=$(".contact-links");if(list){tg=document.createElement("a");tg.id="telegramLink";tg.className="contact-link";tg.href=profileData.telegram;tg.target="_blank";tg.rel="noopener noreferrer";tg.innerHTML="<span>05</span><b>TELEGRAM</b><strong>Join Telegram</strong><i>↗</i>";const tt=$("#tiktokLink");if(tt&&tt.parentElement===list)tt.insertAdjacentElement("afterend",tg);else list.appendChild(tg)}}if(tg)tg.href=profileData.telegram};
 applyProfile();
 
 const filmProfiles=[
